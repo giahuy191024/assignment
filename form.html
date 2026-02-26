@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <title>Title</title>
+</head>
+<style>
+  body{
+    background-color: #f0f2f5;
+    font-family: Arial, sans-serif;
+  }
+  .form-box{
+    width: 90%;
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  }
+  .form-group{
+    margin-bottom: 16px;
+  }
+  .form-group label{
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .form-group input[type="text"],
+  .form-group input[type="email"],
+  .form-group input[type="tel"]
+  {
+
+    width: 100%;
+    padding : 10px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    transition: 0.3s;
+  }
+  .form-group input:focus{
+    border-color: #1877f2;
+    outline: none;
+  }
+  .form-group_option{
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #1877f2;
+    color:white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .btn:hover{
+    background: #155dbb;
+  }
+  /* Header  */
+  header{
+    width: 100%;
+    margin: 0 auto;
+    padding-bottom: 10px;
+    color: dodgerblue;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap:10px;
+    height: 200px;
+    background-image: url("img/facebook.png"); /* đổi thành tên ảnh của m */
+    background-size: cover;       /* phủ full */
+    background-position: center;  /* căn giữa */
+    background-repeat: no-repeat;
+    position: relative;
+  }
+  .logo{
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+  .logo-facebook{
+    font-size: 50px;
+    color: dodgerblue;
+  }
+  .logo-facebook:hover{
+    color: #155dbb;
+  }
+  .logo h1{
+    margin: 0;
+  }
+  @media (max-width: 600px) {
+    .form-group_option{
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+  h2{
+    text-align: center;
+  }
+  /*footer*/
+  .footer{
+    width: 100%;
+    background-color:grey;
+    color: white;
+    height: 200px;
+    border-radius: 12px;
+  }
+  .footer-content{
+    height: 100%;
+    flex-direction: column;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+  }
+  .footer-content p{
+    margin: 8px 0;
+  }
+  /* error*/
+  .error{
+    color: #e74c3c;
+    background-color: #fdecea;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-top: 5px;
+    display: inline-block;
+  }
+  .error:empty{
+    display: none;
+  }
+</style>
+<body>
+<header>
+  <div class="logo">
+    <a href="form.html" class="logo-facebook"><i class="fa-brands fa-square-facebook"></i></a>
+    <h1>FACEBOOK</h1>
+  </div>
+  <h1>Ket noi khong gioi han</h1>
+</header>
+<div id="container">
+  <form class="form-box" id="registeredform">
+    <div class="form-group">
+      Ho va ten :
+      <input type="text" id="username" name="username" placeholder="Username">
+      <span class="error" id="username-error"></span>
+    </div>
+    <div class="form-group">
+      Email :
+      <input type="email" id="email" name="email" placeholder="Email">
+      <span class="error" id="email-error"></span>
+    </div>
+    <div class="form-group">
+      Phone :
+      <input type="tel" id="phone" name="phone" placeholder="Phone">
+      <span class="error" id="phone-error"></span>
+    </div>
+    <div class="form-group">
+      <label>Gioi Tinh :</label>
+      <div class="form-group_option">
+        <label>Male</label>
+        <input type="radio" name ="gender" value="male">
+        <label>Female</label>
+        <input type="radio" name ="gender" value="female">
+        <label>Other</label>
+        <input type="radio" name ="gender" value="other">
+      </div>
+      <span class="error" id="gender-error"></span>
+    </div>
+    <div class="form-group">
+      <label>So Thich :</label>
+      <div class="form-group_option">
+        <label>The thao
+          <input type="checkbox" name ="hobbies" value="The thao">
+        </label>
+        <label>Phim anh
+          <input type="checkbox" name ="hobbies" value="Phim anh">
+        </label>
+        <label>Doc sach
+          <input type="checkbox" name ="hobbies" value="Doc sach">
+        </label>
+        <label>
+          Am nhac
+          <input type="checkbox" name ="hobbies" value="Am nhac">
+        </label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Gioi thieu ban than</label>
+      <textarea id="comment" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn">Submit</button>
+  </form>
+</div>
+<div id="result"></div>
+<script src="btl.js"></script>
+</body>
+<!--End here -->
+<footer>
+  <div class="footer" id="footer">
+    <div class="footer-content">
+      <p><strong>Ho va Ten :</strong> unknow</p>
+      <p><strong>Email :</strong>unknow</p>
+      <p><strong>Lop :</strong>T2512E</p>
+    </div>
+
+  </div>
+</footer>
+</html>
